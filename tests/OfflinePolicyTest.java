@@ -19,15 +19,15 @@ public final class OfflinePolicyTest {
         if(ExtraAccountManager.getXiaomiAccount(null)!=null)throw new AssertionError("offline account");
         if(!ExtraAccountManager.XIAOMI_ACCOUNT_TYPE.equals("com.xiaomi"))throw new AssertionError("account type");
         Fragment f=new Fragment();
-        for(String key:new String[]{"pref_micloud","pref_category_ai","pref_key_cloud_trash_bin","pref_wearable_auto_note","pref_key_font_size","pref_local_recently_deleted"})
+        for(String key:new String[]{"pref_micloud","pref_ai_key_voice_note","pref_smart_call_note_hint","pref_category_ai","pref_key_cloud_trash_bin","pref_wearable_auto_note","pref_key_font_size","pref_local_recently_deleted"})
             f.preferences.put(key,new Preference());
         OfflineUi.hidePreferences(f);
-        for(String key:new String[]{"pref_micloud","pref_category_ai","pref_key_cloud_trash_bin","pref_wearable_auto_note"})
+        for(String key:new String[]{"pref_micloud","pref_ai_key_voice_note","pref_smart_call_note_hint","pref_category_ai","pref_key_cloud_trash_bin","pref_wearable_auto_note"})
             if(f.preferences.get(key).visible)throw new AssertionError(key);
         if(!f.preferences.get("pref_key_font_size").visible || !f.preferences.get("pref_local_recently_deleted").visible)
             throw new AssertionError("local preferences hidden");
         if(!OfflineUi.hideAi(f))throw new AssertionError("AI menu");
-        Action ai=new Action(0x7f0a06fc),local=new Action(123);
+        Action ai=new Action(0x7f0a0779),local=new Action(123);
         java.util.List<Action> original=java.util.Arrays.asList(ai,local);
         java.util.List<?> filtered=OfflineUi.filterActions(original);
         if(filtered.size()!=1 || filtered.get(0)!=local || original.size()!=2)throw new AssertionError("toolbar filtering");

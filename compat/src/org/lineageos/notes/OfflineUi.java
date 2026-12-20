@@ -16,7 +16,7 @@ public final class OfflineUi {
     private static final String[] HIDDEN = {
         "pref_micloud", "pref_key_cloud_trash_bin", "pref_key_llm_register",
         "pref_key_agi_register", "pref_category_ai", "pref_ai_engine_source",
-        "pref_smart_call_note", "pref_voice_memo", "pref_wearable_auto_note",
+        "pref_ai_key_voice_note", "pref_smart_call_note_hint", "pref_smart_call_note", "pref_voice_memo", "pref_wearable_auto_note",
     };
     public static boolean hideAi(Object ignored) { return true; }
     public static void hidePreferences(Object fragment) {
@@ -31,19 +31,19 @@ public final class OfflineUi {
             Log.e("PianoNotesOffline", "Pinned preference UI policy failed", failure);
         }
     }
-    // IDs and action field ABI belong to the SHA-pinned .44 APK.
+    // IDs and action field ABI belong to the SHA-pinned 3.3.4.4 APK.
     public static void hideAiMenu(Object object) {
-        ((Menu) object).removeItem(0x7f0a003d); // action_ai_assistant
+        ((Menu) object).removeItem(0x7f0a003e); // action_ai_assistant
     }
     public static void hideAiView(Object object) {
-        View button=((View)object).findViewById(0x7f0a06fc); // pad_btnAskAi
+        View button=((View)object).findViewById(0x7f0a0779); // pad_btnAskAi
         if(button!=null)button.setVisibility(View.GONE);
     }
     public static List<?> filterActions(Object object) {
         List<Object> result=new ArrayList<>();
         for(Object action:(List<?>)object) {
             try {
-                if(action.getClass().getField("a").getInt(action)==0x7f0a06fc)continue;
+                if(action.getClass().getField("a").getInt(action)==0x7f0a0779)continue;
             } catch(ReflectiveOperationException failure) {
                 throw new IllegalStateException("Pinned toolbar action ABI changed",failure);
             }
@@ -53,7 +53,7 @@ public final class OfflineUi {
     }
     /** btnAdd is the paperclip in the pinned homepage bottom bar. */
     public static void hideHomeImport(Object object) {
-        View button=((View)object).findViewById(0x7f0a018b);
+        View button=((View)object).findViewById(0x7f0a0193);
         if(button!=null) {
             button.setOnClickListener(null);
             button.setVisibility(View.GONE);

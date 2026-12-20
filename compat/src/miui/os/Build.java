@@ -3,7 +3,7 @@ package miui.os;
 
 import android.os.SystemProperties;
 
-/** Only the build fields referenced by pinned Notes 3.2.2.8. */
+/** Only the build fields referenced by pinned Notes 3.3.4.4. */
 public final class Build extends android.os.Build {
     // Same property predicates as .44 miui.os.Build. DEVICE and TAGS are
     // inherited from Android and describe the running ROM, not a forged stock build.

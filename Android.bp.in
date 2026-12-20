@@ -15,7 +15,7 @@ java_library {
 python_binary_host {
     name: "piano-xiaomi-notes-append-compat",
     main: "append-compat.py",
-    srcs: ["append-compat.py", "offline_dex.py", "offline_manifest.py", "manifest.py", "strip_micloud.py"],
+    srcs: ["append-compat.py", "offline_dex.py", "offline_manifest.py", "manifest.py", "integration.py", "strip_micloud.py"],
 }
 
 java_binary_host {

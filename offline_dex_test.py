@@ -32,7 +32,7 @@ class PolicyBoundaryTest(unittest.TestCase):
 
     def test_wrong_prototype(self):
         found = dict.fromkeys(module.GATES, 1)
-        found["Lv6/v5;->j(Landroid/content/Context;)I"] = found.pop("Lv6/v5;->j(Landroid/content/Context;)Z")
+        found["Lu6/z5;->l(Landroid/content/Context;)I"] = found.pop("Lu6/z5;->l(Landroid/content/Context;)Z")
         with self.assertRaises(ValueError):
             module.validate_targets(found)
 
@@ -53,12 +53,12 @@ class PolicyBoundaryTest(unittest.TestCase):
                 self.assertEqual(len([n for n in before.namelist() if n.endswith(".dex")]),
                                  len([n for n in after.namelist() if n.endswith(".dex")]))
             bad = root / "bad.apk"
-            with patch.dict(module.GATES, {"Lv6/v5;->missing()Z": False}):
+            with patch.dict(module.GATES, {"Lu6/z5;->missing()Z": False}):
                 with self.assertRaises(subprocess.CalledProcessError):
                     module.transform(source, bad)
             self.assertFalse(bad.exists())
             original = module.GATES.copy()
-            changed = {k.replace("j(Landroid/content/Context;)Z", "j(Landroid/content/Context;)I"): v for k, v in original.items()}
+            changed = {k.replace("l(Landroid/content/Context;)Z", "l(Landroid/content/Context;)I"): v for k, v in original.items()}
             with patch.dict(module.GATES, changed, clear=True):
                 with self.assertRaises(subprocess.CalledProcessError):
                     module.transform(source, bad)

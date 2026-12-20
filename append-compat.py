@@ -53,7 +53,8 @@ def _append(stock, compat, output, features):
         payload = library.read("classes.dex")
         added = definitions(payload)
         if added != {"Lmiui/os/Build;", "Lmiui/util/FeatureParser;",
-                     "Lmiui/accounts/ExtraAccountManager;", "Lorg/lineageos/notes/OfflineUi;"}:
+                     "Lmiui/accounts/ExtraAccountManager;", "Lorg/lineageos/notes/OfflineUi;",
+                     "Lorg/lineageos/piano/ImportActivity;"}:
             raise ValueError("unexpected compatibility classes")
         existing = set()
         indices = []

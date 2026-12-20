@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(prefix="notes-compat-check-") as directory:
         assert len(new_dex) == 1
         with zipfile.ZipFile(dex) as compiled:
             assert after.read(next(iter(new_dex))) == compiled.read("classes.dex")
-        assert len(packager.definitions(after.read(next(iter(new_dex))))) == 4
+        assert len(packager.definitions(after.read(next(iter(new_dex))))) == 5
         assert len(after.namelist()) == len(set(after.namelist()))
         for name in before.namelist():
             upper = name.upper()

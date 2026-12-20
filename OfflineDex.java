@@ -16,16 +16,16 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodRefere
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference;
 
 public class OfflineDex {
-  static final String SETTINGS = "Lcom/miui/notes/notesui/feature/note/presentation/settings/f;->A0(Ljava/lang/String;)V";
+  static final String SETTINGS = "Lcom/miui/notes/notesui/feature/note/presentation/settings/f;->B0(Ljava/lang/String;)V";
   static final String NAV = "Lcom/miui/notes/notesui/feature/note/presentation/list/AINoteListActivity;->onCreatePrimaryNavigation(Lmiuix/navigator/Navigator;Landroid/os/Bundle;)V";
-  static final String LEGACY = "Ldm/a;->N0()V";
-  static final String MENU="Lnj/k;->onCreateOptionsMenu(Landroid/view/Menu;)Z";
-  static final String RESUME="Llj/i7;->onResume()V";
-  static final String TOOLBAR="Lnj/d;-><init>(Landroid/view/View;Lnj/c;)V";
+  static final String LEGACY = "Lym/a;->O0()V";
+  static final String MENU="Lxj/k;->onCreateOptionsMenu(Landroid/view/Menu;)Z";
+  static final String RESUME="Lvj/r7;->onResume()V";
+  static final String TOOLBAR="Lxj/d;-><init>(Landroid/view/View;Lxj/c;Lfy/a;)V";
   static final Set<String> HOME = new HashSet<>(Arrays.asList(
-      "Lsj/n1;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V",
-      "Ltj/q;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V",
-      "Lak/y2;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"));
+      "Lck/t2;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V",
+      "Ldk/t;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V",
+      "Llk/m2;->onViewCreated(Landroid/view/View;Landroid/os/Bundle;)V"));
   static final Set<String> UI = new HashSet<>(Arrays.asList(SETTINGS, NAV, LEGACY, MENU, TOOLBAR, RESUME));
   static { UI.addAll(HOME); }
   static final Map<String,String> expectedUi = new HashMap<>();
@@ -174,7 +174,7 @@ public class OfflineDex {
                     Instruction instruction=impl.getInstructions().get(i);
                     if(instruction instanceof ReferenceInstruction && ((ReferenceInstruction)instruction).getReference() instanceof MethodReference) {
                       MethodReference ref=(MethodReference)((ReferenceInstruction)instruction).getReference();
-                      if(ref.getDefiningClass().equals("Lgv/m;")&&ref.getName().equals("a")&&ref.getReturnType().equals("Ljava/util/List;")) {
+                      if(ref.getDefiningClass().equals("Lqx/m;")&&ref.getName().equals("a")&&ref.getReturnType().equals("Ljava/util/List;")) {
                         Instruction move=impl.getInstructions().get(i+1);
                         if(move.getOpcode()!=Opcode.MOVE_RESULT_OBJECT)throw new IllegalArgumentException("Toolbar list result changed");
                         int register=((OneRegisterInstruction)move).getRegisterA();
@@ -192,7 +192,7 @@ public class OfflineDex {
                   if((key(m).equals(SETTINGS)||key(m).equals(NAV)) && instruction instanceof ReferenceInstruction &&
                       ((ReferenceInstruction)instruction).getReference() instanceof MethodReference) {
                     MethodReference ref=(MethodReference)((ReferenceInstruction)instruction).getReference();
-                    if(ref.getDefiningClass().equals("Lfh/f;") && ref.getName().equals("a") &&
+                    if(ref.getDefiningClass().equals("Lmh/f;") && ref.getName().equals("a") &&
                         ref.getParameterTypes().isEmpty() && ref.getReturnType().equals("Z")) {
                       if(instruction.getOpcode()!=Opcode.INVOKE_VIRTUAL || !(instruction instanceof FiveRegisterInstruction) ||
                           ((FiveRegisterInstruction)instruction).getRegisterCount()!=1)
@@ -205,7 +205,7 @@ public class OfflineDex {
                     }
                   }
                 }
-                if((key(m).equals(SETTINGS)||key(m).equals(NAV)) && replacements!=(key(m).equals(SETTINGS)?2:1))throw new IllegalArgumentException("AI UI gate inventory changed: "+key(m)+"="+replacements);
+                if((key(m).equals(SETTINGS)||key(m).equals(NAV)) && replacements!=(key(m).equals(SETTINGS)?3:1))throw new IllegalArgumentException("AI UI gate inventory changed: "+key(m)+"="+replacements);
                 if(key(m).equals(MENU)) {
                   // Parameter registers may be reused before return. Filter immediately
                   // after stock populates each menu, while its argument is still live.
@@ -215,7 +215,7 @@ public class OfflineDex {
                         !(((ReferenceInstruction)instruction).getReference() instanceof MethodReference) ||
                         !(instruction instanceof FiveRegisterInstruction)) continue;
                     MethodReference ref=(MethodReference)((ReferenceInstruction)instruction).getReference();
-                    if(!(ref.getName().equals("onCreateOptionsMenu") || ref.getName().equals("l")) ||
+                    if(!(ref.getName().equals("onCreateOptionsMenu") || ref.getName().equals("d")) ||
                         !ref.getParameterTypes().equals(Arrays.asList("Landroid/view/Menu;"))) continue;
                     FiveRegisterInstruction call=(FiveRegisterInstruction)instruction;
                     if(call.getRegisterCount()!=2)throw new IllegalArgumentException("Menu call ABI changed");

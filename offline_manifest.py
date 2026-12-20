@@ -1,11 +1,25 @@
 """Remove pinned cloud/AI lifecycle components and direct Internet access."""
 import struct
 import xml.etree.ElementTree as ET
+from integration import integrate
 from manifest import decode_manifest
 from strip_micloud import _strings
 
 ANDROID = "{http://schemas.android.com/apk/res/android}"
+COMPONENT_TAGS = {"service", "receiver", "provider", "activity", "meta-data"}
 COMPONENTS = {
+    "is_support_mishow_show_file",
+    "com.hyperos.AI_ACTION_DESCRIPTION",
+    "com.miui.notes.mishow.MiShowReceiver",
+    "com.miui.notes.action.provider.AiActionProvider",
+    "com.miui.notes.backup.MiMoverBackupService",
+    "com.miui.ai.text.widget.AISettingActivity",
+    "com.miui.ai.text.widget.download.AIcrDownloadHelper$AIcrDownloadReceiver",
+    "com.miui.notes.notesui.feature.note.provider.AgenticNoteProvider",
+    "androidx.appfunctions.service.PlatformAppFunctionService",
+    "androidx.appfunctions.service.ExtensionAppFunctionService",
+    "com.xiaomi.passport.accountmanager.OwnAppXiaomiAccountAuthenticatorService",
+    "com.xiaomi.account.service.AppAccountExchangeService",
     "com.miui.notes.ui.AccountReceiver",
     "com.miui.notes.backup.NoteSettingsBackupService",
     "com.miui.notes.cloudservice.NotesSyncService",
@@ -42,7 +56,7 @@ def apply(original):
                 dtype, value = original[pos + 15], struct.unpack_from("<I", original, pos + 16)[0]
                 name = names[raw] if raw != 0xffffffff else names[value] if dtype == 3 else None
             target = ((tag == "uses-permission" and name == "android.permission.INTERNET")
-                      or (tag in {"service", "receiver", "provider"} and name in COMPONENTS))
+                      or (tag in COMPONENT_TAGS and name in COMPONENTS))
             if target:
                 if removing is not None or name in found:
                     raise ValueError("Nested or duplicate offline component")
@@ -67,8 +81,8 @@ def apply(original):
         for child in list(parent):
             name = child.get(ANDROID + "name")
             if ((child.tag == "uses-permission" and name == "android.permission.INTERNET")
-                    or (child.tag in {"service", "receiver", "provider"} and name in COMPONENTS)):
+                    or (child.tag in COMPONENT_TAGS and name in COMPONENTS)):
                 parent.remove(child)
     if ET.tostring(expected) != ET.tostring(decode_manifest(patched)):
         raise ValueError("Unintended manifest change")
-    return bytes(patched)
+    return integrate(bytes(patched))

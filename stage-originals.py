@@ -13,7 +13,7 @@ from strip_micloud import remove_micloud_uses_library
 
 ROOT = Path(__file__).resolve().parent
 ANDROID = "{http://schemas.android.com/apk/res/android}"
-STOCK_HASH = "81510beeda9b87c3120c8835dbaa3faf9fed780aec90b9317904ba897f114e8f"
+STOCK_HASH = "fd7cd4fc32847ababdf3b51955a628dd0c862216c5da3a36f03aaf0d327a7fb5"
 APK = "MIUINotes.apk"
 OLD_SIGNATURE = {"META-INF/CERT.SF", "META-INF/CERT.RSA", "META-INF/CERT.DSA",
                  "META-INF/CERT.EC", "META-INF/MANIFEST.MF"}

@@ -11,13 +11,13 @@ import subprocess
 import tempfile
 import zipfile
 
-# Exact .44 ABI, not names inferred from translated UI labels.
+# Exact Global 3.3.4.4 ABI, not names inferred from translated UI labels.
 GATES = {
-    "Lv6/v5;->j(Landroid/content/Context;)Z": False,
-    "Lv6/v5;->k(Landroid/content/Context;)Z": False,
-    "Lv6/v5;->l(Landroid/content/ContextWrapper;)Z": False,
-    "Ll9/c;->h()Z": False,
-    "Ll9/a;->a(Lg9/d;)Z": False,
+    "Lu6/z5;->l(Landroid/content/Context;)Z": False,
+    "Lu6/z5;->m(Landroid/content/Context;)Z": False,
+    "Lu6/z5;->n(Landroid/content/ContextWrapper;)Z": False,
+    "Lk9/c;->i()Z": False,
+    "Lk9/a;->a(Lf9/c;)Z": False,
 }
 
 

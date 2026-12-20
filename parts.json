@@ -3,17 +3,17 @@
     {
       "file": "MIUINotes.apk.part00",
       "size": 83886080,
-      "sha256": "9c6022334ca8affb4fc8288b363d9d50a35ced11ed15ceacca0df5f3fa5288b4"
+      "sha256": "fd4c3732d0c8da07966fb56b6e7c514772a963ac4dec6cd362c7320ab682d58f"
     },
     {
       "file": "MIUINotes.apk.part01",
       "size": 83886080,
-      "sha256": "11d0e00df3c8274560ae4222a16176076e079134cf9d6e9d3dddcb64f8e69194"
+      "sha256": "04f252a5f88f9edc594b963da37e7f3a6d0da53608f0afb8bf197913e3632095"
     },
     {
       "file": "MIUINotes.apk.part02",
-      "size": 10113722,
-      "sha256": "1c9b3812dacf4316817b6864ae128dbd457e8a90e44e2ea6772928b3e71ac182"
+      "size": 19105044,
+      "sha256": "4aac86ff6a1b6b048c8267c539ec30a8eb7898a136b68593017249df8c2f9d9f"
     }
   ]
 }
