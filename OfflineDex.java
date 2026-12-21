@@ -231,7 +231,8 @@ public class OfflineDex {
                   if(exits!=2)throw new IllegalArgumentException("Menu population ABI changed: "+exits);
                 }
                 if(key(m).equals(TOOLBAR)) {
-                  int view=impl.getRegisterCount()-2;
+                  // The View is the first argument; it follows "this" in the incoming registers.
+                  int view=impl.getRegisterCount()-(1+m.getParameterTypes().size())+1;
                   impl.addInstruction(0,new BuilderInstruction3rc(Opcode.INVOKE_STATIC_RANGE,view,1,
                       new ImmutableMethodReference("Lorg/lineageos/notes/OfflineUi;","hideAiView",
                           Arrays.asList("Ljava/lang/Object;"),"V")));
